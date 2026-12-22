@@ -1,0 +1,5 @@
+{
+  "name": "Collecte des déchets (Collect'iV)",
+  "homeassistant": "2025.1.0",
+  "render_readme": true
+}

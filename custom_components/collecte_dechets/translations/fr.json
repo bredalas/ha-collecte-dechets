@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Collecte des déchets",
+        "description": "Calendrier de collecte du portail Collect'iV (« Mes déchets »). Pour le SMICTOM d'Alsace Centrale, gardez le portail proposé.",
+        "data": {
+          "host": "Portail Collect'iV",
+          "commune": "Commune"
+        },
+        "data_description": {
+          "host": "Adresse du portail « Mes déchets » de votre collectivité.",
+          "commune": "Le début du nom suffit, par ex. « Ville »."
+        }
+      },
+      "choix_commune": {
+        "title": "Quelle commune ?",
+        "data": {
+          "code_insee": "Commune"
+        }
+      },
+      "adresse": {
+        "title": "Votre adresse",
+        "description": "Commune : {commune}",
+        "data": {
+          "adresse": "Numéro et rue"
+        },
+        "data_description": {
+          "adresse": "Par ex. « 12 rue des lilas »."
+        }
+      },
+      "choix_adresse": {
+        "title": "Quelle adresse ?",
+        "data": {
+          "adresse_id": "Adresse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Le portail ne répond pas, réessayez plus tard.",
+      "no_commune": "Aucune commune trouvée sur ce portail.",
+      "no_address": "Aucune adresse trouvée : essayez juste le nom de la rue."
+    },
+    "abort": {
+      "already_configured": "Cette adresse est déjà configurée.",
+      "cannot_connect": "Le portail ne répond pas, réessayez plus tard.",
+      "no_collection": "Aucune collecte prévue pour cette adresse dans les 2 prochains mois."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "heure_veille": "Heure de l'alerte la veille"
+        },
+        "data_description": {
+          "heure_veille": "« Poubelles à sortir » s'allume la veille à cette heure, et reste allumé jusqu'à 10 h le jour de la collecte."
+        }
+      }
+    }
+  }
+}

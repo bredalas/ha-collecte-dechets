@@ -1,0 +1,12 @@
+{
+  "domain": "collecte_dechets",
+  "name": "Collecte des déchets (Collect'iV)",
+  "codeowners": ["@bredalas"],
+  "config_flow": true,
+  "documentation": "https://github.com/bredalas/ha-collecte-dechets",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/bredalas/ha-collecte-dechets/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,44 @@
+blueprint:
+  name: Rappel poubelles (Collect'iV)
+  description: >-
+    Envoie une notification sur votre téléphone quand il faut sortir les
+    poubelles (la veille de la collecte, à l'heure réglée dans l'intégration).
+  domain: automation
+  source_url: https://github.com/bredalas/ha-collecte-dechets/blob/main/blueprints/automation/collecte_dechets/rappel_poubelles.yaml
+  input:
+    capteur:
+      name: Capteur « Poubelles à sortir »
+      selector:
+        entity:
+          filter:
+            - integration: collecte_dechets
+              domain: binary_sensor
+    telephone:
+      name: Téléphone à prévenir
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    titre:
+      name: Titre
+      default: "🗑️ Poubelles"
+      selector:
+        text:
+
+mode: single
+
+triggers:
+  - trigger: state
+    entity_id: !input capteur
+    from: "off"
+    to: "on"
+
+variables:
+  capteur: !input capteur
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input telephone
+    title: !input titre
+    message: "{{ state_attr(capteur, 'message') or 'Pensez à sortir les poubelles' }}"
